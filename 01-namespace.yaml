@@ -3,18 +3,16 @@ kind: Namespace
 metadata:
   name: staging
 
+---
 
+apiVersion: v1
+kind: Namespace #resource type 
+metadata:     #information about resource 
+  name: roboshop
 
-
-
-# apiVersion: v1
-# kind: Namespace #resource type 
-# metadata:     #information about resource 
-#   name: roboshop
-
-#   labels:
-#     project: roboshop
-#     environment: dev 
+  labels:
+    project: roboshop
+    environment: dev 
 
 
 
