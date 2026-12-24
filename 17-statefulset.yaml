@@ -55,7 +55,7 @@ spec:
   # this is nothing but pvc you can directy here
   volumeClaimTemplates:  # created storage class
   - metadata:
-      name: www
+      name: www  #pvc name 
     spec:
       accessModes: [ "ReadWriteOnce" ]
       storageClassName: "roboshop-ebs"

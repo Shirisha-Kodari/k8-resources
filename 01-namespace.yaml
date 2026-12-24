@@ -1,7 +1,29 @@
+
 apiVersion: v1
-kind: Namespace #resource type 
+kind: Namespace
 metadata:
-  name: roboshop
-  labels:
-    project: roboshop
-    environment: dev 
+  name: staging
+
+
+
+
+
+# apiVersion: v1
+# kind: Namespace #resource type 
+# metadata:     #information about resource 
+#   name: roboshop
+
+#   labels:
+#     project: roboshop
+#     environment: dev 
+
+
+
+
+
+
+#aapiversion :We are telling Kubernetes which API group and version we want to use for creating this resource.
+#v1 belongs - Pod
+
+# - apps = API group.
+# - v1 = API version.
