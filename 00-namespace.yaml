@@ -4,5 +4,5 @@ metadata:
   name: staging
   labels: 
     project: fast-zone
-    envrionment: prodution 
+    envrionment: prodution  
 
