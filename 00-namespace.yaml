@@ -1,7 +1,7 @@
 apiVersion: v1 #root level 
 kind: Namespace #root level 
 metadata:  
-  name: staging 
+  name: staging  
   labels:  
     project: fast-zone   
     envrionment: prodution     
