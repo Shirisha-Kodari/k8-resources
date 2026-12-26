@@ -3,7 +3,7 @@ kind: Namespace #root level
 metadata: 
   name: staging
   labels: 
-    project: fast-zone
+    project: fast-zone 
     envrionment: prodution     
    
  
