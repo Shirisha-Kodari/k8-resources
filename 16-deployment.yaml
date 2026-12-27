@@ -12,7 +12,7 @@ spec:
   # these are the labels replica set use to create  pod replicas, this should match pod labels
   selector:
      matchLabels:
-        purpose: deployment  #-demo
+        purpose: deployment-demo
         project: roboshop
         app: nginx
        # this is pod definition
