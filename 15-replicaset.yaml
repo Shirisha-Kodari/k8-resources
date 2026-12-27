@@ -20,7 +20,7 @@ spec:
     metadata:
        labels:
          purpose: testing
-         project: personal
+         project: project #personal  
          app: nginx
     spec:
       containers:
