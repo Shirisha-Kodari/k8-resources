@@ -8,4 +8,6 @@ spec:
  containers: 
  - name: nginx 
    image: nginx 
+
+
    # pod can have multiple conatiners 

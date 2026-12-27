@@ -13,3 +13,5 @@ spec:
       limits: # hard limit
         memory: "128Mi"
         cpu: "150m"
+
+#kubectl describe <resource-type> <resource-name>
