@@ -26,3 +26,7 @@ spec:
       containers:
       - name: nginx
         image:  nginx:stable-perl  
+
+
+# replicaset controlerr ensures desired count it alwys our app available 
+# comares desired and actual 

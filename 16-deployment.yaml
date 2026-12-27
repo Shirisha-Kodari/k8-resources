@@ -3,16 +3,16 @@ kind: Deployment
 metadata:
    name: nginx
    # deployment labels
-   labels:
-     purpose: deployment-demo
+   labels:  # these lables of deployment ojcet labels 
+     purpose: deployment #deployment-demo 
      project: roboshop
      app: nginx
 spec: 
-  replicas: 2
+  replicas: 3
   # these are the labels replica set use to create  pod replicas, this should match pod labels
   selector:
      matchLabels:
-        purpose: deployment-demo
+        purpose: deployment  #-demo
         project: roboshop
         app: nginx
        # this is pod definition
@@ -35,10 +35,13 @@ metadata:
     purpose: service-demo
 spec:
   selector:
-    purpose: deployment-demo
+    purpose: deployment    #deployment-demo
     project: roboshop
     app: nginx 
   ports:
     - protocol: TCP
       port: 80 # service port
       targetPort: 80 # container port
+
+
+# here no need to 
