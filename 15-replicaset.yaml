@@ -13,7 +13,7 @@ spec:
   selector:
      matchLabels:
         purpose: testing
-        project: base  #personal 
+        project: personal 
         app: nginx
        # this is pod defiroboshopnition
   template:
