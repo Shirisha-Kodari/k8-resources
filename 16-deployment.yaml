@@ -45,3 +45,17 @@ spec:
 
 
 # here no need to 
+
+
+# Deployment: nginx
+#        |
+#        v
+# ReplicaSet: nginx-cb9c66fb9
+#        |
+#        v
+#    Three Pods
+
+#kubectl describe deployment nginx ->deployment name nginx 
+#kubectl describe rs nginx-cb9c66fb9-> cb9c66fb9 rs name ,describe rs 
+# kubectl describe pod nginx-cb9c66fb9-gmgct->decsribe pod 
+# 
