@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: nginx-lb
   labels: 
-    purpose: service-lb-demo
+    purpose: service-lb # service-lb-demo 
 spec:
   type: LoadBalancer
   selector:
@@ -22,7 +22,7 @@ metadata:
   labels:
     purpose: service-lb-demo
     project: roboshop
-    environment: dev
+    environment: dev # prod 
 spec:
   containers:
   - name: nginx
