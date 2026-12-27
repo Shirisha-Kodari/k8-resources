@@ -35,7 +35,7 @@ metadata:
     purpose: service-demo
 spec:
   selector:
-    purpose: deployment    #deployment-demo
+    purpose: deployment-demo     #deployment-demo
     project: roboshop
     app: nginx 
   ports:
