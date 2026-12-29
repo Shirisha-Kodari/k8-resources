@@ -4,20 +4,20 @@ metadata:
   name: shared-volume-pod
 spec:
   containers:
-    - name: app
+    - name: app  # write data in conatiner 
       image: busybox
       command: ["sh", "-c", "while true; do date >> /data/app.log; sleep 5; done"]
-      volumeMounts:
+      volumeMounts: #App container
         - name: shared-storage
           mountPath: /data
 
-    - name: log-reader
+    - name: log-reader # read data form conatiner 
       image: busybox
       command: ["sh", "-c", "while true; do cat /logs/app.log; sleep 10; done"]
-      volumeMounts:
+      volumeMounts: # Log-reader container
         - name: shared-storage
           mountPath: /logs
 
   volumes:
     - name: shared-storage
-      emptyDir: {}
+      emptyDir: {}  # create emptydir for both 2 containers 

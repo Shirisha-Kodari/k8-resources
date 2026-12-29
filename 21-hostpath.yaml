@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hostpath-pod
+spec:
+  containers:
+    - name: nginx
+      image: nginx
+      volumeMounts: #Tells the container which volume it should access.
+        - name: node-storage #Specifies which volume to mount.
+          mountPath: /data #/data is a directory inside the Nginx container, not on the worker node.
+
+  volumes:
+    - name: node-storage
+      hostPath:
+        path: /mnt/k8s-data
+        type: DirectoryOrCreate
