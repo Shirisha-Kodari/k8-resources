@@ -21,7 +21,7 @@ create cluster
 -> pvc requesi for stoarge 
 ->pv repsernation of volume in k8 
 -> give volume name newly created voulme through manually 
-->create role and attcah to workernode 
+->create role and attcah to workernode role name --node role and attach permisons to that role ebscsi and that role add to ec 
 that role shloud have ebscsidriver policy 
 because it used for the volume attch to worketnode 
 

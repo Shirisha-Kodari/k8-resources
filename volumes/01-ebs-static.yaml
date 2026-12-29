@@ -10,7 +10,7 @@ spec:
   csi:
     driver: ebs.csi.aws.com
     fsType: ext4 # file system type
-    volumeHandle: vol-0da8829a5c3077448  #you new volume through manually give this volume name here 
+    volumeHandle: vol-06cc383adf4e75809  #you new volume through manually give this volume name here 
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -62,4 +62,13 @@ spec:
     - protocol: TCP
       port: 80 # service port
       targetPort: 80 # containe
+
+# flow:
+
+# 1. Manually create an EBS volume in AWS.
+# 2. Create a Kubernetes PersistentVolume (PV) referencing that EBS volume ID.
+# 3. Create a PersistentVolumeClaim (PVC) requesting storage.
+# 4. Attach the PVC to an Nginx Pod.
+# 5. Mount the EBS volume inside the container.
+# 6. Expose Nginx using a LoadBalancer Service.
   

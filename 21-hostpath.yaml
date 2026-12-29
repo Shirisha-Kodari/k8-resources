@@ -6,12 +6,13 @@ spec:
   containers:
     - name: nginx
       image: nginx
+      #volumeMounts configuration
       volumeMounts: #Tells the container which volume it should access.
         - name: node-storage #Specifies which volume to mount.
           mountPath: /data #/data is a directory inside the Nginx container, not on the worker node.
-
+#volumes configuration
   volumes:
-    - name: node-storage
-      hostPath:
-        path: /mnt/k8s-data
-        type: DirectoryOrCreate
+    - name: node-storage #volume its name.
+      hostPath: #Uses a directory from the worker node.
+        path: /mnt/k8s-data #Actual directory on the worker node.
+        type: DirectoryOrCreate #If the directory doesn't exist, Kubernetes creates it
