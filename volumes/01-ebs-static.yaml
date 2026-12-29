@@ -10,7 +10,9 @@ spec:
   csi:
     driver: ebs.csi.aws.com
     fsType: ext4 # file system type
-    volumeHandle: vol-06cc383adf4e75809  #you new volume through manually give this volume name here 
+    volumeHandle: vol-039f6b2ca72da61e0
+
+  #you new volume through manually give this volume name here 
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -34,13 +36,13 @@ metadata:
     project: roboshop
 spec:
   nodeSelector:
-    topology.kubernetes.io/zone: us-east-1d  #if your pod go to one specific node 
+    topology.kubernetes.io/zone: us-east-1b  #if your pod go to one specific node 
   containers:
   - name: nginx  
     image: nginx   
     volumeMounts: # docker run -v host-path:container-path
     - name: persistent-storage 
-      mountPath: /usr/share/nginx/html
+      mountPath: /usr/share/nginx/html #This means the EBS storage is mounted inside the Nginx container.
   volumes:
   - name: persistent-storage
     persistentVolumeClaim:
