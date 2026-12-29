@@ -1,0 +1,76 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: ebs-static
+spec:
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 20Gi
+  csi:
+    driver: ebs.csi.aws.com
+    fsType: ext4 # file system type
+    volumeHandle: vol-039f6b2ca72da61e0
+
+  #you new volume through manually give this volume name here 
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ebs-static
+spec:
+  storageClassName: "" # Empty string must be explicitly set otherwise default StorageClass will be set
+  volumeName: ebs-static
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 15Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  labels: 
+    purpose: ebs-static-demo 
+    project: roboshop
+spec:
+  nodeSelector:
+    topology.kubernetes.io/zone: us-east-1b  #if your pod go to one specific node 
+  containers:
+  - name: nginx  
+    image: nginx   
+    volumeMounts: # docker run -v host-path:container-path
+    - name: persistent-storage 
+      mountPath: /usr/share/nginx/html #This means the EBS storage is mounted inside the Nginx container.
+  volumes:
+  - name: persistent-storage
+    persistentVolumeClaim:
+      claimName: ebs-static
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ebs-static
+  labels: 
+     purpose: ebs-static-demo 
+     project: roboshop
+spec:
+  type: LoadBalancer
+  selector:
+    purpose: ebs-static-demo
+    project: roboshop
+  ports:
+    - protocol: TCP
+      port: 80 # service port
+      targetPort: 80 # containe
+
+# flow:
+
+# 1. Manually create an EBS volume in AWS.
+# 2. Create a Kubernetes PersistentVolume (PV) referencing that EBS volume ID.
+# 3. Create a PersistentVolumeClaim (PVC) requesting storage.
+# 4. Attach the PVC to an Nginx Pod.
+# 5. Mount the EBS volume inside the container.
+# 6. Expose Nginx using a LoadBalancer Service.
+  
