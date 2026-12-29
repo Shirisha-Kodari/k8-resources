@@ -21,4 +21,5 @@ spec:
 # > it means write output text in file 
 # text.txt ->file name this fire created in /data direcorty 
 
-# 
+#  cat > devops2.txt we can pirnt output text using cat > >filename>
+# ctl+D ->cat devops2.txt 
