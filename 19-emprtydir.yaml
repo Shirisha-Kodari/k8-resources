@@ -6,10 +6,19 @@ spec:
   containers:
     - name: nginx
       image: nginx
-      volumeMounts:
-        - name: my-volume
-          mountPath: /data
+      volumeMounts: # attach volumes to conatiner directory 
+        - name: my-volume # here volume name and inside volumemounts name should same 
+          mountPath: /app  # it is dircetory 
 
-  volumes:
-    - name: my-volume
+  volumes: # actual volume types 
+    - name: my-volume # created volume and we have to attach to conatiner dircetory 
       emptyDir: {}
+
+
+#echo "Hello Kubernetes" > test.txt
+#echo  -> print test 
+# heloo kubernets means our text 
+# > it means write output text in file 
+# text.txt ->file name this fire created in /data direcorty 
+
+# 
