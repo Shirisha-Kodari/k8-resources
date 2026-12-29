@@ -8,7 +8,7 @@ spec:
   capacity:
     storage: 20Gi
   csi:
-    driver: ebs.csi.aws.com
+    driver: ebs.csi.aws.com  #Use AWS EBS CSI Driver to create EBS volumes.
     fsType: ext4 # file system type
     volumeHandle: vol-039f6b2ca72da61e0
 
